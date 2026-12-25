@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
+import { LanguageProvider } from "./context/LanguageContext";
 
 import Navbar from "./components/Navbar";
+import AIChatbox from "./components/AIChatbox";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -14,58 +16,26 @@ import Profile from "./pages/Profile";
 
 function App() {
   return (
-    <>
+    <LanguageProvider>
       <Navbar />
 
       <Routes>
-
-        <Route
-          path="/"
-          element={<Home />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        <Route
-          path="/dashboard"
-          element={<Dashboard />}
-        />
-
-        <Route
-          path="/business-form"
-          element={<BusinessForm />}
-        />
-
-        <Route
-          path="/recommendation"
-          element={<Recommendation />}
-        />
-
-        <Route
-          path="/financial-plan"
-          element={<FinancialPlan />}
-        />
-
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/business-form" element={<BusinessForm />} />
+        <Route path="/recommendation" element={<Recommendation />} />
+        <Route path="/financial-plan" element={<FinancialPlan />} />
         <Route
           path="/government-schemes"
           element={<GovernmentSchemes />}
         />
-
-        <Route
-          path="/profile"
-          element={<Profile />}
-        />
-
+        <Route path="/profile" element={<Profile />} />
       </Routes>
-    </>
+
+      <AIChatbox />
+    </LanguageProvider>
   );
 }
 

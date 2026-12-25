@@ -1,33 +1,33 @@
 import { Link } from "react-router-dom";
+import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "../context/LanguageContext";
 
 function Navbar() {
+  const { t } = useLanguage();
+
   return (
     <nav className="navbar">
-
       <Link to="/" className="logo">
         RuralBiz AI
       </Link>
 
       <div className="nav-links">
+        <Link to="/">{t("home")}</Link>
 
-        <Link to="/">
-          Home
-        </Link>
+        <Link to="/#features">{t("features")}</Link>
 
-        <a href="#features">
-          Features
-        </a>
+        <Link to="/#how-it-works">{t("howItWorks")}</Link>
 
-        <a href="#how-it-works">
-          How It Works
-        </a>
+        <LanguageSelector />
 
         <Link to="/login" className="login-btn">
-          Login
+          {t("login")}
         </Link>
 
+        <Link to="/register" className="register-btn">
+          {t("register")}
+        </Link>
       </div>
-
     </nav>
   );
 }
